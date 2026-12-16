@@ -1,3 +1,7 @@
+-- Run once in an empty Oracle schema using F5 (Run Script).
+SET DEFINE OFF;
+WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK;
+
 ----------------------------------------------------------------
 create table cities(
     id_city   number(3)    constraint city_id_pk primary key,
@@ -24,7 +28,7 @@ create table hospitals(
 ------------------------------------------------------------------
 create table departments(
     id_department   number(3)    constraint dep_id_pk primary key,
-    name_department varchar2(20) constraint dep_name_notnull not null,
+    name_department varchar2(50) constraint dep_name_notnull not null,
     id_hospital     number(3),
     constraint fk_hospital foreign key (id_hospital) references hospitals(id_hospital) ON DELETE CASCADE
 );
@@ -60,7 +64,7 @@ create table patients(
     first_name     varchar2(20) constraint pat_fname_notnull not null,
     last_name      varchar2(20) constraint pat_lname_notnull not null,
     age            number(3)    constraint pat_age_notnull not null,
-    phone_number   number(10)   constraint pat_phone_uniq unique,
+    phone_number   varchar2(10)   constraint pat_phone_uniq unique,
     address        varchar2(50) constraint pat_add_notnull not null,
     date_of_birth  date         not null,
     the_condition  varchar2(50) constraint pat_cond_notnull not null  
@@ -118,7 +122,7 @@ create table accommodations(
 
 ---create sequance to patients  
 CREATE SEQUENCE id_patient_seq
-    START WITH 1      
+    START WITH 301      
     INCREMENT BY 1   ;
     
 -------------------------------
@@ -247,23 +251,23 @@ VALUES('ali', 'al-morjan', 108, 115, 1, sysdate, 5500, 100, 'ali-almorjan@palest
 
 --101
 INSERT INTO employees (id_employee, id_department, id_job, id_manager, first_name, last_name, hire_date, salary, email, address) 
-VALUES (201, 119, 2, 102, 'Sami', 'Mansour', SYSDATE, 4500, 'mansour201@palestine.com', 'Gaza - Al-Rimal');
+VALUES (301, 119, 2, 102, 'Sami', 'Mansour', SYSDATE, 4500, 'mansour201@palestine.com', 'Gaza - Al-Rimal');
 
 INSERT INTO employees (id_employee, id_department, id_job, id_manager, first_name, last_name, hire_date, salary, email, address) 
-VALUES (202, 119, 2, 102, 'Hala', 'Ouda', SYSDATE, 4200, 'ouda202@palestine.com', 'Deir Al-Balah - Al-Hakir');
+VALUES (302, 119, 2, 102, 'Hala', 'Ouda', SYSDATE, 4200, 'ouda202@palestine.com', 'Deir Al-Balah - Al-Hakir');
 
 INSERT INTO employees (id_employee, id_department, id_job, id_manager, first_name, last_name, hire_date, salary, email, address) 
-VALUES (203, 119, 5, 102, 'Karam', 'Ziyad', SYSDATE, 3100, 'ziyad203@palestine.com', 'Gaza - Al-Nasr');
+VALUES (303, 119, 5, 102, 'Karam', 'Ziyad', SYSDATE, 3100, 'ziyad203@palestine.com', 'Gaza - Al-Nasr');
 
 --103
 INSERT INTO employees (id_employee, id_department, id_job, id_manager, first_name, last_name, hire_date, salary, email, address) 
-VALUES (204, 113, 2, 103, 'Yousef', 'Hassan', SYSDATE, 4600, 'hassan204@palestine.com', 'Gaza - Tel Al-Hawa');
+VALUES (304, 113, 2, 103, 'Yousef', 'Hassan', SYSDATE, 4600, 'hassan204@palestine.com', 'Gaza - Tel Al-Hawa');
 
 INSERT INTO employees (id_employee, id_department, id_job, id_manager, first_name, last_name, hire_date, salary, email, address) 
-VALUES (205, 113, 2, 103, 'Noor', 'Abdelhadi', SYSDATE, 4400, 'abdelhadi205@palestine.com', 'Deir Al-Balah - Al-Balad');
+VALUES (305, 113, 2, 103, 'Noor', 'Abdelhadi', SYSDATE, 4400, 'abdelhadi205@palestine.com', 'Deir Al-Balah - Al-Balad');
 
 INSERT INTO employees (id_employee, id_department, id_job, id_manager, first_name, last_name, hire_date, salary, email, address) 
-VALUES (206, 113, 2, 103, 'Amani', 'Salem', SYSDATE, 4500, 'salem206@palestine.com', 'Gaza - Al-Sabra');
+VALUES (306, 113, 2, 103, 'Amani', 'Salem', SYSDATE, 4500, 'salem206@palestine.com', 'Gaza - Al-Sabra');
 
 -- 104
 INSERT INTO employees (id_employee, id_department, id_job, id_manager, first_name, last_name, hire_date, salary, email, address) 
@@ -396,7 +400,7 @@ VALUES (427, 228, 5, 206, 'Noor', 'Abdelhadi', sysdate, 3000, 'abdelhadi427@pale
 ALTER TABLE departments 
 ADD id_manager NUMBER(3);
 ALTER TABLE departments 
-add CONSTRAINT fk_manager FOREIGN KEY (id_manager) REFERENCES employees(id_employee) ON DELETE CASCADE;
+ADD CONSTRAINT fk_dep_manager FOREIGN KEY (id_manager) REFERENCES employees(id_employee);
 
 
 --- add manager to departments
@@ -538,29 +542,29 @@ VALUES (205, 'Specialist', 13.0, 5);
 --add value to table patients
 
 INSERT INTO patients (id_patient, first_name, last_name, age, phone_number, address, date_of_birth, the_condition) 
-VALUES ( id_patient_seq.NEXTVAL , 'Sami', 'Hassan', 45, 0599111222, 'Gaza - Al-Rimal District', TO_DATE('1981-03-18', 'YYYY-MM-DD'), 'Hypertension');
+VALUES ( id_patient_seq.NEXTVAL , 'Sami', 'Hassan', 45, '0599111222', 'Gaza - Al-Rimal District', TO_DATE('1981-03-18', 'YYYY-MM-DD'), 'Hypertension');
 
 INSERT INTO patients (id_patient, first_name, last_name, age, phone_number, address, date_of_birth, the_condition) 
-VALUES ( id_patient_seq.NEXTVAL, 'Mona', 'Ouda', 28, 0599111333, 'Gaza - Tel Al-Hawa', TO_DATE('1998-05-10', 'YYYY-MM-DD'), 'Asthma');
+VALUES ( id_patient_seq.NEXTVAL, 'Mona', 'Ouda', 28, '0599111333', 'Gaza - Tel Al-Hawa', TO_DATE('1998-05-10', 'YYYY-MM-DD'), 'Asthma');
 
 INSERT INTO patients (id_patient, first_name, last_name, age, phone_number, address, date_of_birth, the_condition) 
-VALUES ( id_patient_seq.NEXTVAL, 'Karam', 'Ziyad', 33, 0599111444, 'Gaza - Al-Nasr Neighborhood', TO_DATE('1993-11-20', 'YYYY-MM-DD'), 'Diabetes');
+VALUES ( id_patient_seq.NEXTVAL, 'Karam', 'Ziyad', 33, '0599111444', 'Gaza - Al-Nasr Neighborhood', TO_DATE('1993-11-20', 'YYYY-MM-DD'), 'Diabetes');
 
 INSERT INTO patients (id_patient, first_name, last_name, age, phone_number, address, date_of_birth, the_condition) 
-VALUES ( id_patient_seq.NEXTVAL, 'Heba', 'Salem', 52, 0599111555, 'Gaza - Al-Jalaa Street', TO_DATE('1974-01-05', 'YYYY-MM-DD'), 'Cardiac Arrhythmia');
+VALUES ( id_patient_seq.NEXTVAL, 'Heba', 'Salem', 52, '0599111555', 'Gaza - Al-Jalaa Street', TO_DATE('1974-01-05', 'YYYY-MM-DD'), 'Cardiac Arrhythmia');
 
 
 INSERT INTO patients (id_patient, first_name, last_name, age, phone_number, address, date_of_birth, the_condition) 
-VALUES ( id_patient_seq.NEXTVAL, 'Anas', 'Jaber', 22, 0599222111, 'Deir Al-Balah - Al-Baraka', TO_DATE('2004-06-12', 'YYYY-MM-DD'), 'Bone Fracture');
+VALUES ( id_patient_seq.NEXTVAL, 'Anas', 'Jaber', 22, '0599222111', 'Deir Al-Balah - Al-Baraka', TO_DATE('2004-06-12', 'YYYY-MM-DD'), 'Bone Fracture');
 
 INSERT INTO patients (id_patient, first_name, last_name, age, phone_number, address, date_of_birth, the_condition) 
-VALUES ( id_patient_seq.NEXTVAL, 'Noor', 'Abdelhadi', 29, 0599222333, 'Deir Al-Balah - Al-Hakir', TO_DATE('1997-09-15', 'YYYY-MM-DD'), 'Pregnancy Check-up');
+VALUES ( id_patient_seq.NEXTVAL, 'Noor', 'Abdelhadi', 29, '0599222333', 'Deir Al-Balah - Al-Hakir', TO_DATE('1997-09-15', 'YYYY-MM-DD'), 'Pregnancy Check-up');
 
 INSERT INTO patients (id_patient, first_name, last_name, age, phone_number, address, date_of_birth, the_condition) 
-VALUES ( id_patient_seq.NEXTVAL, 'Tarek', 'Amir', 40, 0599222444, 'Deir Al-Balah - Al-Balad', TO_DATE('1986-02-28', 'YYYY-MM-DD'), 'Kidney Stones');
+VALUES ( id_patient_seq.NEXTVAL, 'Tarek', 'Amir', 40, '0599222444', 'Deir Al-Balah - Al-Balad', TO_DATE('1986-02-28', 'YYYY-MM-DD'), 'Kidney Stones');
 
 INSERT INTO patients (id_patient, first_name, last_name, age, phone_number, address, date_of_birth, the_condition) 
-VALUES ( id_patient_seq.NEXTVAL, 'Lina', 'Kahlout', 19, 0599222555, 'Deir Al-Balah - Coastal Road', TO_DATE('2007-12-10', 'YYYY-MM-DD'), 'Migraine');
+VALUES ( id_patient_seq.NEXTVAL, 'Lina', 'Kahlout', 19, '0599222555', 'Deir Al-Balah - Coastal Road', TO_DATE('2007-12-10', 'YYYY-MM-DD'), 'Migraine');
 
 
 --add value to  Appointments
@@ -659,7 +663,7 @@ INSERT INTO accommodations (id_accommodation, id_patient, id_room, entry_time, e
 VALUES (702, 302, 602, TO_TIMESTAMP('2026-03-17 10:30:00', 'YYYY-MM-DD HH24:MI:SS'), NULL);
 
 INSERT INTO accommodations (id_accommodation, id_patient, id_room, entry_time, exit_time) 
-VALUES (703, 310, 603, TO_TIMESTAMP('2026-03-16 09:15:00', 'YYYY-MM-DD HH24:MI:SS'), TO_TIMESTAMP('2026-03-18 11:00:00', 'YYYY-MM-DD HH24:MI:SS'));
+VALUES (703, 304, 603, TO_TIMESTAMP('2026-03-16 09:15:00', 'YYYY-MM-DD HH24:MI:SS'), TO_TIMESTAMP('2026-03-18 11:00:00', 'YYYY-MM-DD HH24:MI:SS'));
 
 
 INSERT INTO accommodations (id_accommodation, id_patient, id_room, entry_time, exit_time) 
@@ -696,3 +700,7 @@ select * from doctors_info_gaza;
 select do.id_employee  ,e.first_name ||' '|| e.last_name   as full_name , e.salary * 12 as salary_years , do.degree , do.id_specialization , s.name_specialization
 from doctors do  JOIN employees e
 on(do.id_employee = e.id_employee)  join specializations s on(do.id_specialization = s.id_specialization);
+
+COMMIT;
+SET DEFINE ON;
+WHENEVER SQLERROR CONTINUE;
